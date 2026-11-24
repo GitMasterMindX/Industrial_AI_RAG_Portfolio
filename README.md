@@ -113,6 +113,19 @@ The offline scenarios used synthetic documentation and explicitly supplied candi
 
 These results are from private staging, not an executable public demo. They are distinct from the historical 216-test FAT and GH07H NLI experiment; the counts must not be added together. **Production release remains HOLD.**
 
+### Runtime qualification — 2026-11-24
+
+Private offline staging milestone (operator-reported validation):
+
+- **23,809/23,809 runtime files** matched the pre/post integrity snapshot.
+- **51/51 installed distributions** passed RECORD and wheel-member parity checks.
+- **22 engineering checkpoints**, comprising 245 evidence files and 245 verified restore counterparts (including the latest 7/7 restore check).
+- Scoped CPU eager numerical qualification: 8/8 historical numerical checks passed.
+- Tokenizer functional checks: 4/4; tensor serialization and malformed-input checks: 6/6 passed.
+- Static classification of 51 dependency namespaces completed; runtime provenance reconciliation remains in progress.
+
+These are private staging integrity and scoped functional results, not counts of end-to-end RAG tests. Full Transformers qualification, secure model loading and real-corpus retrieval regression remain pending. Semantic and production release gates remain **HOLD**. No private implementation or manufacturer documentation is included in this update.
+
 ### Important limitations
 
 - The model confidence scores are not calibrated.
