@@ -126,6 +126,35 @@ Private offline staging milestone (operator-reported validation):
 
 These are private staging integrity and scoped functional results, not counts of end-to-end RAG tests. Full Transformers qualification, secure model loading and real-corpus retrieval regression remain pending. Semantic and production release gates remain **HOLD**. No private implementation or manufacturer documentation is included in this update.
 
+### Functional Testing Workbench — 2026-11-25
+
+Implemented a desktop frontend for interactive functional testing of the Industrial AI RAG Assistant in a private Windows environment.
+
+Key capabilities:
+
+- Interactive technical queries against a real industrial documentation corpus containing 1,820 indexed text chunks.
+- Persistent AI backend with single model initialization per session.
+- Live hybrid retrieval with ranked evidence and source references.
+- Human-in-the-loop evaluation with structured feedback and JSON report export.
+- Controlled application lifecycle and reproducible regression testing.
+
+Reported integration results:
+
+| Validation area | Result |
+|---|---:|
+| Corpus row mapping | 1,820/1,820 |
+| Live retrieval tests | 8/8 PASS |
+| Baseline regression | 3/3 PASS |
+| IPC protocol tests | 7/7 PASS |
+| GUI smoke tests | 5/5 PASS |
+| Runtime file integrity | 27,521/27,521 |
+
+Initial manual testing confirmed live evidence retrieval and identified opportunities for improving multilingual retrieval, document extraction quality and evidence selection.
+
+The workbench is an internal engineering evaluation tool, not a production-ready assistant. Historical configuration reconciliation and semantic qualification remain in progress.
+
+Source code, operational assets and manufacturer documentation remain private. **Production release: HOLD.**
+
 ### Important limitations
 
 - The model confidence scores are not calibrated.
