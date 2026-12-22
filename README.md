@@ -20,6 +20,7 @@ evidence. These examples illustrate the design using synthetic data.
 | --- | --- |
 | How the pipeline decides whether it can answer | [Architecture overview](#architecture-overview) |
 | Historical safety routing and regression results | [500-case development benchmark](#historical-safety-routing-and-policy-regression--2026-10-10-to-2026-10-12) |
+| Desktop application and manual RAG evaluation | [GUI screenshots](#desktop-application--gui-screenshots) |
 | How the semantic verification experiment performed | [Results on 24 synthetic cases](benchmarks/public/gh07h_report.json) |
 | Which validation steps still need evidence | [Validation status](docs/VALIDATION_STATUS.md) and [full-system release gate](docs/GH07_RELEASE_GATE.md) |
 
@@ -57,6 +58,7 @@ the complete pipeline is executable from this repository.
 - Synthetic technical manual and example questions
 - Benchmark scenarios and experimental results
 - Release and security information
+- Redacted historical desktop application screenshots
 
 **Proprietary Core — Restricted**
 - Full source implementation and internal algorithms
@@ -178,6 +180,23 @@ The workbench is an internal engineering evaluation tool, not a production-ready
 
 Source code, operational assets and manufacturer documentation remain private. **Production release: HOLD.**
 
+#### Desktop application — GUI screenshots
+
+Historical screenshots from 2026-11-25, redacted to protect private source material. Click any image to inspect it at full size.
+
+**Live retrieval — interactive frontend and retrieval backend**
+
+[![Historical live retrieval workbench](assets/screenshots/ftw_live_retrieval.png)](assets/screenshots/ftw_live_retrieval.png)
+
+*Live evidence candidates for manual inspection; not a semantically verified answer.*
+
+| Extractive preview — evidence inspection | Replay scope — explicit scope restriction |
+| --- | --- |
+| [![Historical extractive preview](assets/screenshots/ftw_extractive_preview.png)](assets/screenshots/ftw_extractive_preview.png) | [![Historical replay scope restriction](assets/screenshots/ftw_partial_evidence.png)](assets/screenshots/ftw_partial_evidence.png) |
+| Replay-based evidence presentation. | `NOT_IN_REPLAY_SCOPE` demonstrates explicit handling of unsupported replay requests. |
+
+These screenshots document the internal engineering workbench, not an executable public demo or production-qualified application.
+
 ### Important limitations
 
 - The model confidence scores are not calibrated.
@@ -211,6 +230,8 @@ Industrial_AI_RAG_Portfolio/
 ├── NOTICE.md
 ├── docs/
 │   └── VALIDATION_STATUS.md
+├── assets/
+│   └── screenshots/
 ├── demo/
 │   └── synthetic/
 └── benchmarks/
