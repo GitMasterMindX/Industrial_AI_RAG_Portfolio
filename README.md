@@ -19,6 +19,7 @@ evidence. These examples illustrate the design using synthetic data.
 | To review | Start here |
 | --- | --- |
 | How the pipeline decides whether it can answer | [Architecture overview](#architecture-overview) |
+| Historical safety routing and regression results | [500-case development benchmark](#historical-safety-routing-and-policy-regression--2026-10-10-to-2026-10-12) |
 | How the semantic verification experiment performed | [Results on 24 synthetic cases](benchmarks/public/gh07h_report.json) |
 | Which validation steps still need evidence | [Validation status](docs/VALIDATION_STATUS.md) and [full-system release gate](docs/GH07_RELEASE_GATE.md) |
 
@@ -65,6 +66,26 @@ the complete pipeline is executable from this repository.
 - Backups and internal infrastructure configuration
 
 ## Validation summary
+
+### Historical safety routing and policy regression — 2026-10-10 to 2026-10-12
+
+Historical private checkpoint results (STEP233 and 3C.23 recovery archive; retrospective analysis, not a new test execution):
+
+| Metric | Recorded result |
+|---|---:|
+| Routing benchmark cases | 500 |
+| Unique normalized questions | 403 |
+| Overall routing accuracy | 457/500 (91.4%) |
+| Question-level safety routing recall | 137/137 (100%) |
+| Safety routing precision | 137/138 (99.28%) |
+| Binary safety routing accuracy | 499/500 (99.8%) |
+| Missed safety-routing cases | 0 |
+| Safety policy regression | 26/26 PASS |
+| Core integration regression | 38/38 PASS |
+
+On the same 500-case development set, routing accuracy improved from 420/500 (84.0%) to 457/500 (91.4%). The historical audits targeted fail-closed routing, evidence provenance, answerability, dependency reconciliation and reproducible recovery.
+
+These are scoped development-set and regression results, not independent held-out evaluation or end-to-end answer accuracy. The development set contains repeated questions and some conflicting labels. Safety recall measures detection of the need for safety verification, not the safety of generated instructions. The independent held-out protocol was documented but execution was not established in these checkpoints. No private test questions, manufacturer documentation, models or implementation assets are published. **Production release remains HOLD.**
 
 ### Local FAT — full private staging environment
 
