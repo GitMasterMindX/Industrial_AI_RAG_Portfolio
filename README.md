@@ -159,6 +159,8 @@ Key capabilities:
 - Human-in-the-loop evaluation with structured feedback and JSON report export.
 - Controlled application lifecycle and reproducible regression testing.
 
+The workbench also demonstrates practical AI application engineering: a Windows desktop GUI integrated with a persistent retrieval backend, replay-based and live retrieval testing, manual evidence assessment and structured test reporting. Historical screenshots show explicit `EXTRACTIVE_PREVIEW` and `NOT_IN_REPLAY_SCOPE` states, as well as live evidence candidates. Semantic verification and work authorization were explicitly disabled in these GUI sessions. The interface was an internal evaluation tool, not a production-qualified assistant.
+
 Reported integration results:
 
 | Validation area | Result |
